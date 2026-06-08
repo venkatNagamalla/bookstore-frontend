@@ -26,7 +26,7 @@ const Register = () => {
     } else {
       setErrorState(false);
       setError("");
-      const url = "hhttps://bookstore-backend-xuej.onrender.com/auth/register";
+      const url = "https://bookstore-backend-xuej.onrender.com/auth/register";
       const userData = JSON.stringify({ email, name, password });
       const options = {
         method: "POST",
