@@ -1,0 +1,85 @@
+import {useState} from 'react'
+import {Link, useNavigate} from 'react-router-dom'
+
+const Login = () => {
+  const navigate = useNavigate();
+  const [email,setEmail] = useState("");
+  const [password,setPassword] = useState("");
+    const [showPass, setShowPass] = useState(false);
+  const [errorState, setErrorState] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleLogin = async(e) => {
+    e.preventDefault();
+    if(!email.endsWith("@gmail.com")){
+       setErrorState(true);
+       setError("Enter valid email!")
+    }
+    else if(password === ""){
+      setErrorState(true);
+      setError("Enter Password!")
+    }
+    else{
+      setErrorState(false);
+      setError("");
+      const url = "https://bookstore-backend-xuej.onrender.com/auth/login";
+      const userData = JSON.stringify({ email, password });
+      const options = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: userData,
+      };
+      const response = await fetch(url,options);
+      if (!response.ok) {
+        const err = await response.json();
+        setErrorState(true)
+        setError(err.message)
+        return
+      }
+      const data = await response.json();
+
+      // set cookies here
+      localStorage.setItem("token", data.token); 
+      navigate("/")
+    }
+  }
+
+  const handleShowPass = () => setShowPass((prev) => !prev)
+
+  const renderLogin = ()=> (
+    <form className='p-2 flex flex-col'>
+      <div className='flex flex-col'>
+           <label htmlFor='email' className='text-sm font-semibold' >Email</label>
+           <input onChange={(e) => setEmail(e.target.value)} type="email" id="email" className='bg-gray-300 text-sm rounded outline-0 mt-1 px-2 h-8' placeholder='Enter email here...' />
+        </div>
+        <div className='flex flex-col mt-3'>
+           <label htmlFor='password' className='text-sm font-semibold' >Password</label>
+           <input onChange={(e) => setPassword(e.target.value)} type={`${showPass ? "text" :"password"}`} id="password" className='bg-gray-300 text-sm rounded outline-0 mt-1 px-2 h-8' placeholder='Enter password here...' />
+        </div>
+        <div className='mt-3 flex items-center'>
+          <input onClick={handleShowPass} id="loginShowPass" className='h-4 w-4' type="checkbox"/>
+          <label htmlFor='loginShowPass' className='ml-1 text-sm font-semibold cursor-pointer'>Show Password</label>
+        </div>
+        <p className="text-xs mt-1 text-red-500">{errorState ? `*${error}` : ""}</p>
+        <button onClick={handleLogin} className='bg-green-500 rounded-sm cursor-pointer text-white px-3 mt-5 py-2'>Login</button>
+        <p className='text-center mt-3 text-sm'>Not Registered? <Link className='text-green-600' to="/register">Create</Link> an Account</p>
+    </form>
+  )
+
+  return (
+    
+    <section className="login-bg h-screen flex justify-center items-center">
+        <div className='bg-white w-[90%] md:w-[60%] lg:w-[40%] xl:w-[35%] py-8 rounded-md p-2'>
+            <h3 className="text-center text-2xl font-semibold text-green-500 mb-5">
+          login here
+        </h3>
+            {renderLogin()}
+        </div>
+    </section>
+
+  )
+}
+
+export default Login

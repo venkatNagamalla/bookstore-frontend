@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+*{
+  font-family: "Roboto";
+  box-sizing: border-box;
+}
+
+.login-bg{
+  background-image: url('https://plus.unsplash.com/premium_photo-1677187301660-5e557d9c0724?q=80&w=665&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* .hero-img{
+  background-image: url('https://images.unsplash.com/photo-1618365908648-e71bd5716cba?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+} */
+
+.text-bg{
+  background-image: url('https://t3.ftcdn.net/jpg/05/51/11/02/360_F_551110202_mVZc2QCcbB10IAa7eKMsTAN94KqMaiP5.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;  
+  background-position: center;
+}
+
+.active{
+   color:green;
+   text-decoration: underline;
+}
